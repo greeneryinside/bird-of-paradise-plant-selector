@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bird of Paradise Plant Selector</title>
+  <style>
+    :root {
+      --bg: #f7faf6;
+      --panel: #ffffff;
+      --ink: #1f2a21;
+      --muted: #617064;
+      --line: #dfe8df;
+      --accent: #2f7d4e;
+      --accent-soft: #e5f3ea;
+      --warn: #fff4d6;
+      --shadow: 0 10px 30px rgba(24, 44, 27, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    a { color: var(--accent); }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+    }
+
+    header {
+      background:
+        radial-gradient(circle at top left, rgba(47, 125, 78, .16), transparent 36%),
+        linear-gradient(135deg, #ffffff, #eef7ef);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #245d3b;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: .02em;
+    }
+
+    h1 {
+      margin: 16px 0 10px;
+      font-size: clamp(32px, 5vw, 58px);
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+
+    .lede {
+      max-width: 820px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .quick-card, .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .quick-card {
+      padding: 16px;
+    }
+
+    .quick-card strong {
+      display: block;
+      font-size: 22px;
+      letter-spacing: -0.03em;
+    }
+
+    .quick-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .callout {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: var(--radius);
+      border: 1px solid #d8e9dc;
+      background: var(--accent-soft);
+    }
+
+    .callout h2, .panel h2 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .callout ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .section {
+      margin-top: 24px;
+    }
+
+    .panel {
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: 1.5fr repeat(4, 1fr) auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    input, select, button {
+      width: 100%;
+      min-height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      padding: 9px 12px;
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 800;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .result-bar {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1120px;
+      background: #fff;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: #f2f8f3;
+      color: #314336;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      white-space: nowrap;
+    }
+
+    th button {
+      min-height: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+      text-transform: inherit;
+      letter-spacing: inherit;
+      font-size: inherit;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    .name {
+      font-weight: 900;
+      color: #17251a;
+    }
+
+    .common {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 3px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 3px 8px;
+      background: #eef6f0;
+      border: 1px solid #d8e9dc;
+      color: #2d5d3f;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .tag.warn {
+      background: var(--warn);
+      border-color: #ead28f;
+      color: #735a00;
+    }
+
+    .lookup-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .lookup-card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      padding: 16px;
+    }
+
+    .lookup-card h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+
+    .lookup-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      padding: 14px 16px;
+      margin-top: 10px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 900;
+    }
+
+    details p {
+      margin: 10px 0 0;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .empty {
+      padding: 24px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 980px) {
+      .quick-grid, .lookup-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .filters { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      header { padding: 22px; }
+      .quick-grid, .lookup-grid, .filters { grid-template-columns: 1fr; }
+      .result-bar { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <span class="eyebrow">Static lookup · sortable · filterable</span>
+      <h1>Bird of Paradise Plant Selector</h1>
+      <p class="lede">Compare true Strelitzia species, common “bird of paradise” name-alikes, and tropical foliage alternatives by size, leaf shape, flower color, and best placement.</p>
+
+      <div class="quick-grid" aria-label="Quick statistics">
+        <div class="quick-card"><strong>19</strong><span>plants and lookalikes</span></div>
+        <div class="quick-card"><strong>5</strong><span>true Strelitzia species covered</span></div>
+        <div class="quick-card"><strong>1–15 m</strong><span>mature height range</span></div>
+        <div class="quick-card"><strong>4 filters</strong><span>plus search and sort</span></div>
+      </div>
+
+      <section class="callout" aria-label="Quick reference">
+        <h2>Quick Reference</h2>
+        <ul>
+          <li><strong>Normal indoor choice:</strong> <em>Strelitzia reginae</em> for flowers; <em>Thaumatophyllum xanadu</em> for smaller foliage impact.</li>
+          <li><strong>High-ceiling statement plant:</strong> <em>Strelitzia nicolai</em>; expect foliage indoors, not reliable flowers.</li>
+          <li><strong>Outdoor giant:</strong> <em>Strelitzia alba</em>, <em>Strelitzia nicolai</em>, or <em>Ravenala madagascariensis</em>.</li>
+          <li><strong>Most architectural compact option:</strong> <em>Strelitzia juncea</em>, with rush-like leafless stems.</li>
+        </ul>
+      </section>
+    </header>
+
+    <section class="section panel" aria-label="Filters">
+      <h2>Plant Lookup Table</h2>
+      <div class="filters">
+        <div>
+          <label for="search">Search</label>
+          <input id="search" type="search" placeholder="Try: white flowers, compact, banana-like, indoor">
+        </div>
+        <div>
+          <label for="group">Group</label>
+          <select id="group">
+            <option value="">All groups</option>
+          </select>
+        </div>
+        <div>
+          <label for="size">Size</label>
+          <select id="size">
+            <option value="">All sizes</option>
+          </select>
+        </div>
+        <div>
+          <label for="use">Best use</label>
+          <select id="use">
+            <option value="">All uses</option>
+          </select>
+        </div>
+        <div>
+          <label for="flower">Flower color</label>
+          <select id="flower">
+            <option value="">All colors</option>
+          </select>
+        </div>
+        <div>
+          <label>&nbsp;</label>
+          <button id="reset" type="button">Reset</button>
+        </div>
+      </div>
+      <div class="result-bar">
+        <span id="count">Showing all plants</span>
+        <span>Size key: compact ≤2 m · medium 2–4 m · tall 4–8 m · giant 8 m+</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><button data-sort="name">Plant</button></th>
+              <th><button data-sort="group">Group</button></th>
+              <th><button data-sort="heightMax">Outdoor height</button></th>
+              <th><button data-sort="indoorMax">Indoor/container height</button></th>
+              <th><button data-sort="flower">Flower / bract color</button></th>
+              <th>Leaf & structure clues</th>
+              <th>Care snapshot</th>
+              <th><button data-sort="size">Space fit</button></th>
+              <th>Best placement</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section panel">
+      <h2>Fast Picks by Use Case</h2>
+      <div class="lookup-grid">
+        <div class="lookup-card">
+          <h3>Small apartment</h3>
+          <p>Choose <em>S. reginae</em> for the true bird-of-paradise look, or <em>T. xanadu</em> if you want dense tropical foliage under 1.5 m.</p>
+        </div>
+        <div class="lookup-card">
+          <h3>White bird-of-paradise flowers</h3>
+          <p>Use <em>S. nicolai</em> for the familiar giant white type; use <em>S. alba</em> only where a large outdoor specimen makes sense.</p>
+        </div>
+        <div class="lookup-card">
+          <h3>Orange bird-like flowers</h3>
+          <p><em>S. reginae</em> is the standard. <em>S. juncea</em> gives a similar flower with a more sculptural, rush-like plant shape.</p>
+        </div>
+        <div class="lookup-card">
+          <h3>Banana-leaf look</h3>
+          <p>Compare <em>S. nicolai</em>, <em>Musa</em>, <em>Ensete</em>, and <em>Ravenala</em>; the first is a Strelitzia, the others are lookalikes.</p>
+        </div>
+        <div class="lookup-card">
+          <h3>Dry-climate “bird of paradise” shrub</h3>
+          <p><em>Caesalpinia pulcherrima</em> and <em>Erythrostemon mexicanus</em> are not Strelitzia; they are sunny, shrubby legumes.</p>
+        </div>
+        <div class="lookup-card">
+          <h3>Cut-flower tropical bracts</h3>
+          <p>Look at <em>Heliconia rostrata</em>, <em>H. psittacorum</em>, canna, and shell ginger for colorful bracts or warm-season blooms.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section panel">
+      <h2>Troubleshooting & FAQ</h2>
+      <details>
+        <summary>Why is my bird of paradise not flowering?</summary>
+        <p>Most indoor plants lack enough direct light, maturity, or seasonal energy to bloom. Start by increasing light, feeding during active growth, and avoiding oversized pots that keep the plant focused on roots.</p>
+      </details>
+      <details>
+        <summary>Are torn leaves a problem?</summary>
+        <p>Large banana-like leaves naturally split in wind or traffic. It is mostly cosmetic unless tearing comes with brown edges, yellowing, or dehydration.</p>
+      </details>
+      <details>
+        <summary>How do I tell Strelitzia from banana plants?</summary>
+        <p>Strelitzia leaves usually form a fan-like arrangement from long petioles, while bananas grow from layered pseudostems and often sucker quickly. Flowers are the clearest clue when present.</p>
+      </details>
+      <details>
+        <summary>What causes yellow leaves?</summary>
+        <p>Common causes are overwatering, poor drainage, low light, cold drafts, and old lower leaves aging out. Check the root zone before adding more water.</p>
+      </details>
+    </section>
+
+    <footer>
+      Plant selection data compiled from and expanded on this guide:
+      <a href="https://greeneryinside.com/strelitzia-reginae-vs-nicolai/">Strelitzia reginae vs. nicolai comparison</a>.
+    </footer>
+  </main>
+
+  <script>
+    const plants = [
+      {
+        name: "Strelitzia reginae",
+        common: "Orange bird of paradise",
+        group: "True Strelitzia",
+        height: "1–2 m",
+        heightMax: 2,
+        indoor: "1–1.8 m",
+        indoorMax: 1.8,
+        flower: "Orange / blue",
+        flowerKey: "Orange",
+        leaf: "Compact clump; upright paddle leaves; no trunk.",
+        care: "Bright indirect light to full sun; moderate water; well-draining mix.",
+        size: "Compact",
+        use: "Indoor",
+        placement: "Rooms, patios, small gardens, flower-focused displays.",
+        note: "Best true bird of paradise for ordinary indoor spaces."
+      },
+      {
+        name: "Strelitzia nicolai",
+        common: "Giant white bird of paradise",
+        group: "True Strelitzia",
+        height: "6–10 m",
+        heightMax: 10,
+        indoor: "2–4+ m",
+        indoorMax: 4,
+        flower: "White / blue",
+        flowerKey: "White",
+        leaf: "Large banana-like leaves; tree-like, trunking clumps.",
+        care: "Very bright light; moderate water; needs vertical and horizontal room.",
+        size: "Giant",
+        use: "Large indoor / outdoor",
+        placement: "High-ceiling interiors, atriums, warm-climate landscapes.",
+        note: "Usually grown indoors for foliage rather than flowers."
+      },
+      {
+        name: "Strelitzia alba",
+        common: "White-flowered wild banana",
+        group: "True Strelitzia",
+        height: "Up to 10 m",
+        heightMax: 10,
+        indoor: "Rare; large container only",
+        indoorMax: 3,
+        flower: "White",
+        flowerKey: "White",
+        leaf: "Arborescent, multi-stemmed; long leathery leaves that may tear.",
+        care: "Sun to part sun; moderate water; best outdoors in mild climates.",
+        size: "Giant",
+        use: "Outdoor landscape",
+        placement: "Large gardens, focal points, botanical collections.",
+        note: "Very large and less practical as a houseplant."
+      },
+      {
+        name: "Strelitzia caudata",
+        common: "Mountain wild banana",
+        group: "True Strelitzia",
+        height: "Up to 6 m",
+        heightMax: 6,
+        indoor: "1.5–2 m in large pots",
+        indoorMax: 2,
+        flower: "White / mauve / blue",
+        flowerKey: "White",
+        leaf: "Arborescent; banana-like leaves; pinkish petioles.",
+        care: "Full sun to semi-shade; moist but drained soil; average skill.",
+        size: "Tall",
+        use: "Outdoor landscape",
+        placement: "Mid-size to large gardens; collector specimens.",
+        note: "Separated from other tree-like Strelitzia by flower details."
+      },
+      {
+        name: "Strelitzia juncea",
+        common: "Rush-leaf crane flower",
+        group: "True Strelitzia",
+        height: "1–2 m",
+        heightMax: 2,
+        indoor: "1–1.5 m",
+        indoorMax: 1.5,
+        flower: "Orange or yellow",
+        flowerKey: "Orange",
+        leaf: "Cylindrical, rush-like stems; mature leaves lack broad blades.",
+        care: "Full sun for best flowering; well-drained soil; drought tolerant once established.",
+        size: "Compact",
+        use: "Patio / accent",
+        placement: "Modern gardens, patio containers, architectural accents.",
+        note: "Slow-growing but very distinctive."
+      },
+      {
+        name: "Strelitzia reginae 'Mandela's Gold'",
+        common: "Yellow bird of paradise",
+        group: "True Strelitzia",
+        height: "About 1.5 m",
+        heightMax: 1.5,
+        indoor: "1–1.5 m",
+        indoorMax: 1.5,
+        flower: "Yellow / blue-purple",
+        flowerKey: "Yellow",
+        leaf: "Stemless clump; grey-green banana-like leaves.",
+        care: "Bright light to sun; moderate water; feed in active growth.",
+        size: "Compact",
+        use: "Collector / patio",
+        placement: "Containers, cut-flower gardens, collector beds.",
+        note: "A yellow-flowered form of S. reginae."
+      },
+      {
+        name: "Ravenala madagascariensis",
+        common: "Traveller's tree",
+        group: "Strelitziaceae lookalike",
+        height: "9–15 m",
+        heightMax: 15,
+        indoor: "3–5 m in very large spaces",
+        indoorMax: 5,
+        flower: "White",
+        flowerKey: "White",
+        leaf: "Huge banana-like leaves in a flat fan; palm-like trunk.",
+        care: "Full sun; medium water; needs tropical warmth.",
+        size: "Giant",
+        use: "Outdoor landscape",
+        placement: "Resort-style landscapes, botanical gardens, atriums.",
+        note: "Related family lookalike, not a Strelitzia."
+      },
+      {
+        name: "Musa acuminata",
+        common: "Banana",
+        group: "Banana-type foliage",
+        height: "3.5–6 m",
+        heightMax: 6,
+        indoor: "1.8–3 m",
+        indoorMax: 3,
+        flower: "Cream / yellow; fruiting",
+        flowerKey: "Cream",
+        leaf: "Huge paddle leaves; suckering pseudostems.",
+        care: "Full sun to bright light; heavy water and feeding in warmth.",
+        size: "Tall",
+        use: "Large indoor / outdoor",
+        placement: "Tropical beds, conservatories, very bright rooms.",
+        note: "Best when you want true banana foliage rather than Strelitzia flowers."
+      },
+      {
+        name: "Musa acuminata 'Dwarf Cavendish'",
+        common: "Dwarf Cavendish banana",
+        group: "Banana-type foliage",
+        height: "Up to 3 m",
+        heightMax: 3,
+        indoor: "1.5–2 m",
+        indoorMax: 2,
+        flower: "Cream / fruiting",
+        flowerKey: "Cream",
+        leaf: "Compact banana form; broad green leaves.",
+        care: "Bright direct light; consistent moisture; high humidity helps.",
+        size: "Medium",
+        use: "Indoor",
+        placement: "Sunny rooms, decks, edible-tropical containers.",
+        note: "More container-friendly than full-size bananas."
+      },
+      {
+        name: "Musa basjoo",
+        common: "Japanese hardy banana",
+        group: "Banana-type foliage",
+        height: "1.8–4.3 m",
+        heightMax: 4.3,
+        indoor: "1.8–3 m",
+        indoorMax: 3,
+        flower: "Cream / yellow",
+        flowerKey: "Cream",
+        leaf: "Large bright-green paddle leaves; suckering clumps.",
+        care: "Full sun; rich soil; consistent moisture; hardy root system in many climates.",
+        size: "Tall",
+        use: "Outdoor landscape",
+        placement: "Cold-hardy tropical-effect gardens and large containers.",
+        note: "Grown for foliage, not edible fruit."
+      },
+      {
+        name: "Ensete ventricosum 'Maurelii'",
+        common: "Red Abyssinian banana",
+        group: "Banana-type foliage",
+        height: "3–6 m",
+        heightMax: 6,
+        indoor: "2–3 m",
+        indoorMax: 3,
+        flower: "Rare indoors",
+        flowerKey: "None",
+        leaf: "Huge burgundy-red paddle leaves; solitary, non-suckering habit.",
+        care: "Full sun to bright light; rich soil; high water in warm growth.",
+        size: "Tall",
+        use: "Patio / accent",
+        placement: "Bold summer containers, warm gardens, foliage displays.",
+        note: "Excellent red foliage alternative to green Strelitzia."
+      },
+      {
+        name: "Heliconia rostrata",
+        common: "Hanging lobster claw",
+        group: "False bird-of-paradise",
+        height: "1.5–2 m",
+        heightMax: 2,
+        indoor: "1–1.5 m",
+        indoorMax: 1.5,
+        flower: "Red / yellow bracts",
+        flowerKey: "Red",
+        leaf: "Banana-like leaves; drooping lobster-claw bracts.",
+        care: "Bright filtered light; warm temperatures; evenly moist soil.",
+        size: "Compact",
+        use: "Greenhouse / tropical garden",
+        placement: "Humid greenhouses, tropical beds, cut-bract displays.",
+        note: "Not Strelitzia, but a common bird-of-paradise lookalike."
+      },
+      {
+        name: "Heliconia psittacorum",
+        common: "Parrot heliconia",
+        group: "False bird-of-paradise",
+        height: "1–2 m",
+        heightMax: 2,
+        indoor: "0.8–1.5 m",
+        indoorMax: 1.5,
+        flower: "Orange / red / yellow bracts",
+        flowerKey: "Orange",
+        leaf: "Narrow tropical leaves; upright colorful bracts.",
+        care: "Sun to semi-shade; moist soil; heat and humidity.",
+        size: "Compact",
+        use: "Patio / accent",
+        placement: "Warm patios, containers, tropical color beds.",
+        note: "Smaller heliconia option for color."
+      },
+      {
+        name: "Canna hybrids",
+        common: "Garden canna / canna lily",
+        group: "Tropical color plant",
+        height: "0.9–2.4 m",
+        heightMax: 2.4,
+        indoor: "0.9–1.8 m",
+        indoorMax: 1.8,
+        flower: "Red / orange / yellow / pink / white",
+        flowerKey: "Mixed",
+        leaf: "Large paddle leaves; upright rhizomatous stems.",
+        care: "Full sun; regular water; lift rhizomes where winters freeze.",
+        size: "Medium",
+        use: "Patio / accent",
+        placement: "Seasonal containers, warm borders, tropical bedding.",
+        note: "Good when flower color matters more than bird-like shape."
+      },
+      {
+        name: "Alpinia zerumbet 'Variegata'",
+        common: "Variegated shell ginger",
+        group: "Tropical foliage",
+        height: "1.2–3 m",
+        heightMax: 3,
+        indoor: "0.9–1.2 m",
+        indoorMax: 1.2,
+        flower: "White / pink",
+        flowerKey: "White",
+        leaf: "Yellow-green variegated lance leaves; upright clumps.",
+        care: "Bright filtered light; even moisture; protect from cold.",
+        size: "Medium",
+        use: "Indoor",
+        placement: "Bright rooms, shade patios, variegated foliage displays.",
+        note: "Usually grown for leaves indoors."
+      },
+      {
+        name: "Alocasia macrorrhizos",
+        common: "Giant taro / elephant ear",
+        group: "Tropical foliage",
+        height: "3.6–4.5 m",
+        heightMax: 4.5,
+        indoor: "1.5–2.5 m",
+        indoorMax: 2.5,
+        flower: "Green spathe; inconspicuous",
+        flowerKey: "Green",
+        leaf: "Huge heart-shaped leaves with strong veins.",
+        care: "Bright indirect light; high humidity; do not let roots sit wet.",
+        size: "Tall",
+        use: "Large indoor / outdoor",
+        placement: "Foliage statement rooms, tropical gardens, sheltered patios.",
+        note: "Choose for elephant-ear leaves, not bird-like blooms."
+      },
+      {
+        name: "Thaumatophyllum xanadu",
+        common: "Xanadu philodendron",
+        group: "Tropical foliage",
+        height: "0.9–1.5 m",
+        heightMax: 1.5,
+        indoor: "0.6–1.2 m",
+        indoorMax: 1.2,
+        flower: "Rare indoors; red spathe",
+        flowerKey: "None",
+        leaf: "Dense mound of glossy, deeply lobed leaves.",
+        care: "Bright indirect light; let mix partly dry; easier than most giants.",
+        size: "Compact",
+        use: "Indoor",
+        placement: "Small rooms, offices, low statement foliage.",
+        note: "Best small-space foliage substitute."
+      },
+      {
+        name: "Caesalpinia pulcherrima",
+        common: "Red bird of paradise / Pride of Barbados",
+        group: "Desert bird-of-paradise",
+        height: "3–6 m",
+        heightMax: 6,
+        indoor: "Not practical indoors",
+        indoorMax: 0,
+        flower: "Red / orange / yellow",
+        flowerKey: "Red",
+        leaf: "Fine bipinnate leaves; thorny shrub or small tree.",
+        care: "Full sun; well-drained soil; drought tolerant when established.",
+        size: "Tall",
+        use: "Dry outdoor landscape",
+        placement: "Hot-climate hedges, xeric gardens, flowering screens.",
+        note: "Shares the common name only; not related to Strelitzia."
+      },
+      {
+        name: "Erythrostemon mexicanus",
+        common: "Mexican bird of paradise",
+        group: "Desert bird-of-paradise",
+        height: "3–4.5 m",
+        heightMax: 4.5,
+        indoor: "Not practical indoors",
+        indoorMax: 0,
+        flower: "Yellow",
+        flowerKey: "Yellow",
+        leaf: "Fine-textured foliage; rounded shrub to small tree.",
+        care: "Full to part sun; low to moderate water once established.",
+        size: "Tall",
+        use: "Dry outdoor landscape",
+        placement: "Warm dry gardens, yellow-flowering screens, small trees.",
+        note: "A Fabaceae shrub, not a true bird-of-paradise plant."
+      }
+    ];
+
+    const controls = {
+      search: document.getElementById("search"),
+      group: document.getElementById("group"),
+      size: document.getElementById("size"),
+      use: document.getElementById("use"),
+      flower: document.getElementById("flower"),
+      reset: document.getElementById("reset"),
+      count: document.getElementById("count"),
+      rows: document.getElementById("rows")
+    };
+
+    let sortKey = "name";
+    let sortDirection = 1;
+
+    function uniqueValues(key) {
+      return [...new Set(plants.map(plant => plant[key]))].sort((a, b) => a.localeCompare(b));
+    }
+
+    function fillSelect(select, values) {
+      values.forEach(value => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = value;
+        select.appendChild(option);
+      });
+    }
+
+    fillSelect(controls.group, uniqueValues("group"));
+    fillSelect(controls.size, uniqueValues("size"));
+    fillSelect(controls.use, uniqueValues("use"));
+    fillSelect(controls.flower, uniqueValues("flowerKey"));
+
+    function plantMatches(plant) {
+      const query = controls.search.value.trim().toLowerCase();
+      const haystack = [
+        plant.name, plant.common, plant.group, plant.height, plant.indoor,
+        plant.flower, plant.leaf, plant.care, plant.size, plant.use,
+        plant.placement, plant.note
+      ].join(" ").toLowerCase();
+
+      return (!query || haystack.includes(query))
+        && (!controls.group.value || plant.group === controls.group.value)
+        && (!controls.size.value || plant.size === controls.size.value)
+        && (!controls.use.value || plant.use === controls.use.value)
+        && (!controls.flower.value || plant.flowerKey === controls.flower.value);
+    }
+
+    function sortPlants(items) {
+      return items.sort((a, b) => {
+        const av = a[sortKey];
+        const bv = b[sortKey];
+        if (typeof av === "number" && typeof bv === "number") {
+          return (av - bv) * sortDirection;
+        }
+        return String(av).localeCompare(String(bv)) * sortDirection;
+      });
+    }
+
+    function render() {
+      const matches = sortPlants(plants.filter(plantMatches));
+      controls.rows.innerHTML = "";
+
+      if (!matches.length) {
+        const row = document.createElement("tr");
+        row.innerHTML = '<td class="empty" colspan="9">No plants match those filters. Try resetting or broadening your search.</td>';
+        controls.rows.appendChild(row);
+      } else {
+        matches.forEach(plant => {
+          const row = document.createElement("tr");
+          const indoorTag = plant.indoorMax === 0 ? '<span class="tag warn">Outdoor only</span>' : '<span class="tag">' + plant.use + '</span>';
+          row.innerHTML = `
+            <td>
+              <div class="name"><em>${plant.name}</em></div>
+              <div class="common">${plant.common}</div>
+            </td>
+            <td><span class="tag">${plant.group}</span></td>
+            <td data-sort="${plant.heightMax}">${plant.height}</td>
+            <td data-sort="${plant.indoorMax}">${plant.indoor}</td>
+            <td>${plant.flower}</td>
+            <td>${plant.leaf}</td>
+            <td>${plant.care}</td>
+            <td><span class="tag">${plant.size}</span></td>
+            <td>${indoorTag}<div class="common" style="margin-top:8px">${plant.placement}<br>${plant.note}</div></td>
+          `;
+          controls.rows.appendChild(row);
+        });
+      }
+
+      controls.count.textContent = `Showing ${matches.length} of ${plants.length} plants`;
+    }
+
+    document.querySelectorAll("th button[data-sort]").forEach(button => {
+      button.addEventListener("click", () => {
+        const key = button.dataset.sort;
+        if (sortKey === key) {
+          sortDirection *= -1;
+        } else {
+          sortKey = key;
+          sortDirection = 1;
+        }
+        render();
+      });
+    });
+
+    ["search", "group", "size", "use", "flower"].forEach(id => {
+      controls[id].addEventListener("input", render);
+      controls[id].addEventListener("change", render);
+    });
+
+    controls.reset.addEventListener("click", () => {
+      controls.search.value = "";
+      controls.group.value = "";
+      controls.size.value = "";
+      controls.use.value = "";
+      controls.flower.value = "";
+      sortKey = "name";
+      sortDirection = 1;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
